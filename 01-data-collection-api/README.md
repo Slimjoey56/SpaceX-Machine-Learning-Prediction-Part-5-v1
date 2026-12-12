@@ -1,58 +1,45 @@
-# SpaceX Launch Data Collection and Wrangling
+# SpaceX Launch Data Collection with a REST API
 
-A Jupyter Notebook project focused on collecting and preparing Falcon 9 launch records for exploratory analysis and machine learning.
+**Collecting Falcon 9 launch records from the public SpaceX API and turning nested JSON into a clean, analysis-ready table.**
 
-This notebook forms part of the IBM Data Science Professional Certificate capstone learning pathway.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
+![REST API](https://img.shields.io/badge/REST%20API-requests-2C5BB4)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
 
-## Objective
+## What this notebook does
 
-Launch records combine mission, rocket, payload, and booster information from different sources. The aim is to turn those records into a consistent tabular dataset that can support downstream analysis.
+- Sends requests to the **SpaceX REST API** (`/v4/launches/past`) and normalises the JSON response with `pandas.json_normalize`.
+- Follows ID references to further API endpoints to fill in **booster version, launch site coordinates, payload mass and orbit, and landing outcome** details (landing pad, grid fins, legs, reuse count, serial number).
+- Keeps only single-core, single-payload launches and filters out **Falcon 1** launches, leaving Falcon 9.
+- Handles missing values by replacing missing `PayloadMass` with the column mean, while keeping missing `LandingPad` values because they carry meaning (no landing pad was used).
+- Produces the clean Falcon 9 dataset used in the wrangling and analysis stages.
 
-## Data Sources
+## Skills demonstrated
 
-- SpaceX REST API
-- Supplementary static JSON resources referenced in the IBM capstone material
+REST API requests · JSON normalisation · data enrichment through linked endpoints · filtering · missing-value strategy
 
-## Workflow
-
-1. Retrieve launch information.
-2. Extract mission, payload, rocket, core, and launch-site attributes.
-3. Convert nested records into a tabular structure.
-4. Handle missing or inconsistent values.
-5. Prepare features for later analysis and modelling.
-
-## Technologies
-
-Python, Pandas, NumPy, Requests, JSON, and Jupyter Notebook.
-
-## Repository Contents
-
-```text
-.
-├── SpaceX launch data collection and wrangling project.ipynb
-└── README.md
-```
-
-## How to Run
-
-Install the packages imported by the notebook, then launch Jupyter:
+## Run it
 
 ```bash
-jupyter notebook
+pip install -r requirements.txt
+jupyter notebook "SpaceX launch data collection and wrangling project.ipynb"
 ```
 
-Open `SpaceX launch data collection and wrangling project.ipynb` and run the cells sequentially.
+## Part of the SpaceX Falcon 9 landing prediction project
 
-**Note:** The source API or hosted static data may change or become unavailable. The repository does not currently include the `dataset_part_1.csv` and `requirements.txt` files described in the previous README.
+This repository is one stage of an end-to-end data science project (the IBM Data Science Professional Certificate capstone) that predicts whether a Falcon 9 first stage will land successfully. A successful landing allows the booster to be reused, which is the main reason SpaceX launches cost far less than other providers'.
 
-## Next Steps
-
-- Add a reproducible dependency specification.
-- Record the dataset source and extraction date.
-- Export and document the cleaned dataset.
-- Link this work to the subsequent SpaceX EDA and modelling repositories.
+| # | Stage | Repository |
+|:-:|---|---|
+| **1** | **Data collection from the SpaceX REST API** | **[SpaceX-Launch-Data-Collection-and-Wrangling](https://github.com/Slimjoey56/SpaceX-Launch-Data-Collection-and-Wrangling)** ← you are here |
+| 2 | Data collection by web scraping Wikipedia | [SpaceX-Launch-Data-Web-Scraping](https://github.com/Slimjoey56/SpaceX-Launch-Data-Web-Scraping) |
+| 3 | Data wrangling and outcome labelling | [SpaceX-Falcon-9-Data-Wrangling](https://github.com/Slimjoey56/SpaceX-Falcon-9-Data-Wrangling) |
+| 4 | Exploratory analysis with SQL | [spacex-launch-data-sql-analysis](https://github.com/Slimjoey56/spacex-launch-data-sql-analysis) |
+| 5 | Exploratory analysis with visualisation | [spacex_launch_data_eda](https://github.com/Slimjoey56/spacex_launch_data_eda) |
+| 6 | Launch site mapping with Folium | [SpaceX-Launch-Site-Location-Analysis](https://github.com/Slimjoey56/SpaceX-Launch-Site-Location-Analysis) |
+| 7 | Machine learning prediction | [SpaceX-Machine-Learning-Prediction-Part-5-v1](https://github.com/Slimjoey56/SpaceX-Machine-Learning-Prediction-Part-5-v1) |
 
 ## Author
 
-Jehosaphat Brobbey Impiani  
-[GitHub](https://github.com/Slimjoey56)
+**Jehosaphat Brobbey Impiani**
+[GitHub](https://github.com/Slimjoey56) · [LinkedIn](https://www.linkedin.com/in/jehosaphat-brobbey-impiani-9797b8252/)
