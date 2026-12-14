@@ -1,0 +1,12 @@
+beautifulsoup4
+folium
+ipython-sql
+prettytable
+jupyter>=1.0
+matplotlib>=3.7
+numpy>=1.24
+pandas>=2.0
+requests
+scikit-learn>=1.3
+seaborn>=0.12
+wget
